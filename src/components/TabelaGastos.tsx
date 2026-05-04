@@ -5,6 +5,7 @@ import { exportarCSV } from '../utils/exportar'
 import { useToast } from './Toast'
 
 interface Props {
+  className?: string
   gastos: Gasto[]
   categorias: Categoria[]
   anoMes: string
@@ -93,7 +94,7 @@ const FormGasto = ({
   )
 }
 
-const TabelaGastos = ({ gastos, categorias, anoMes, somenteLeitura = false, onAdicionar, onEditar, onRemover }: Props) => {
+const TabelaGastos = ({ className, gastos, categorias, anoMes, somenteLeitura = false, onAdicionar, onEditar, onRemover }: Props) => {
   const [adicionando, setAdicionando] = useState(false)
   const [editandoId, setEditandoId] = useState<string | null>(null)
   const { mostrarErro } = useToast()
@@ -113,7 +114,7 @@ const TabelaGastos = ({ gastos, categorias, anoMes, somenteLeitura = false, onAd
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200">
+    <div className={`bg-white rounded-xl border border-gray-200 ${className || ''}`}>
       <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Gastos detalhados</h2>
         {gastos.length > 0 && (

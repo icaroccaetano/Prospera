@@ -1,16 +1,17 @@
 import { formatarMoeda } from '../utils/calculos'
 
 interface Props {
+  className?: string
   totalEntradas: number
   totalPlanejado: number
   totalGasto: number
 }
 
-const CardResumo = ({ totalEntradas, totalPlanejado, totalGasto }: Props) => {
+const CardResumo = ({ className, totalEntradas, totalPlanejado, totalGasto }: Props) => {
   const planejadoUltrapassaEntradas = totalPlanejado > totalEntradas
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className={`flex flex-col gap-3 ${className || ''}`}>
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white rounded-xl border border-gray-200 px-5 py-4">
           <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Entradas</p>
